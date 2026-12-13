@@ -1,0 +1,38 @@
+name: MagicLoader
+options:
+  bundleIdPrefix: com.magicloader
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGNING_ALLOWED: "NO"
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_CFBundleDisplayName: "Magic Loader"
+    INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.utilities"
+packages:
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation
+    from: 0.9.19
+targets:
+  MagicLoader:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/MagicLoader
+    dependencies:
+      - package: ZIPFoundation
+        product: ZIPFoundation
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.magicloader.ios
+        PRODUCT_NAME: "Magic Loader"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+schemes:
+  MagicLoader:
+    build:
+      targets:
+        MagicLoader: all
